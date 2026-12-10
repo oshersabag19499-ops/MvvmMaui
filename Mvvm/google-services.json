@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1080338933714",
+    "project_id": "mauiappmvvm",
+    "storage_bucket": "mauiappmvvm.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1080338933714:android:1385cd7ac8792ebd3aca0b",
+        "android_client_info": {
+          "package_name": "com.companyname.mauiappmvvm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAuNzxsJOHWhydtwB_NFQ2cWtZSYk8jtn4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

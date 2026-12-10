@@ -7,6 +7,7 @@
              x:Class="Mvvm.Views.LoginPage"
              x:DataType="vm:LoginPageVM"
              Title="LoginPage">
+    
     <VerticalStackLayout>
         <Label
 Text="Login Page"
@@ -37,8 +38,7 @@ Text="{Binding Password}"
 VerticalOptions="Center"
 HorizontalOptions="Center" />
         </Border>
-        <Button WidthRequest=" 100"
-HeightRequest=" 50"
+        <Button Style="{StaticResource buttonStyle}"
 Command="{Binding LoginCommand}"
 Text=" send"/>
 

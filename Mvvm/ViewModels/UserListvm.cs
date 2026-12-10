@@ -13,8 +13,8 @@ using System.Windows.Input;
 
 namespace Mvvm.ViewModels
 {
-    [QueryProperty(nameof(User), "user")]
-    public class UserListvm : VMbase
+    //[QueryProperty(nameof(User), "user")]
+    public class UserListvm : VMbase,IQueryAttributable
     {
        
             IDataService data;
@@ -108,6 +108,12 @@ namespace Mvvm.ViewModels
             await Shell.Current.GoToAsync("UserData", data2);
             //DisplayUser2 = p.Name + " - " + p.Password;
         }
+
+        public void ApplyQueryAttributes(IDictionary<string, object> query)
+        {
+           User = (User)query["user"];
+        }
+
         public UserListvm(IDataService db)  
             {
                 data = db;

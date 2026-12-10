@@ -48,7 +48,7 @@ namespace Mvvm
         public static MauiAppBuilder AddServices(this MauiAppBuilder builder)
         {
             // Register your services here
-            builder.Services.AddSingleton<IDataService, DBdemo>();
+            builder.Services.AddSingleton<FireBaseServices>();
             // Add other services as needed
             return builder;
         }

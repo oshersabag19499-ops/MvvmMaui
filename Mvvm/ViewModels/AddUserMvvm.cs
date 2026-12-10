@@ -1,112 +1,186 @@
-﻿using Mvvm.Services;
+﻿using Firebase.Database;
+using Mvvm.Models;
+using Mvvm.Services;
 using System;
 using System.Collections.Generic;
+using System.Runtime.Intrinsics.Arm;
 using System.Text;
 using System.Windows.Input;
+using Mvvm.Helpers;
 
 namespace Mvvm.ViewModels
 {
     public class AddUserMvvm : VMbase
-    {
-        IDataService db;
-        private string name;
-        private string password;
-        public string Name
-        {
-            get { return name; }
-            set
+    { 
+            FireBaseServices data;
+            // DBdemo db;
+            private string name;
+            private string password;
+            private string imageS;
+
+            public string ImageS
             {
-                if (name != value)
+                get { return imageS; }
+                set
                 {
-                    name = value;
-                    OnPropertyChanged();
+                    if (imageS != value)
+                    {
+                        imageS = value;
+                        OnPropertyChanged();
+                    }
                 }
             }
-        }
-        public string Password
-        {
-            get { return password; }
-            set
+
+            public string Name
             {
-                if (password != value)
+                get { return name; }
+                set
                 {
-                    password = value;
-                    OnPropertyChanged();
+                    if (name != value)
+                    {
+                        name = value;
+                        OnPropertyChanged();
+                    }
                 }
             }
-        }
-        private bool messageVisible;
-        public bool MessageVisible
-        {
-            get { return messageVisible; }
-            set
+
+            public string Password
             {
-                if (messageVisible != value)
+                get { return password; }
+                set
                 {
-                    messageVisible = value;
-                    OnPropertyChanged();
+                    if (password != value)
+                    {
+                        password = value;
+                        OnPropertyChanged();
+                    }
                 }
             }
-        }
-        private string messageError;
-        public string MessageError
-        {
-            get { return messageError; }
-            set
+
+            private bool messageVisible;
+
+            public bool MessageVisible
             {
-                if (messageError != value)
+                get { return messageVisible; }
+                set
                 {
-                    messageError = value;
-                    OnPropertyChanged();
+                    if (messageVisible != value)
+                    {
+                        messageVisible = value;
+                        OnPropertyChanged();
+                    }
                 }
             }
-        }
-        private Color messageColor;
-        public Color MessageColor
-        {
-            get { return messageColor; }
-            set
+
+            private string messageError;
+            public string MessageError
             {
-                if (messageColor != value)
+                get { return messageError; }
+                set
                 {
-                    messageColor = value;
-                    OnPropertyChanged();
+                    if (messageError != value)
+                    {
+                        messageError = value;
+                        OnPropertyChanged();
+                    }
                 }
+            }
+            private Color messageColor;
+
+            public Color MessageColor
+            {
+                get { return messageColor; }
+                set
+                {
+                    if (messageColor != value)
+                    {
+                        messageColor = value;
+                        OnPropertyChanged();
+                    }
+                }
+            }
+            public ICommand AddUserCommand
+            {
+                get;
+            }
+            //public ICommand ShowListCommand
+            //{
+            //    get;
+            //}
+            public ICommand SaveImageCommand
+            {
+                get;
+            }
+            public AddUserMvvm(FireBaseServices db)
+            {
+                data = db;
+                AddUserCommand = new Command(AddUser);
+                //  Users = new ObservableCollection<User>(userslist);
+                SaveImageCommand = new Command(async => ChangePhoto());
+
+            }
+            private async void ChangePhoto()
+            {
+                string action = await Shell.Current.DisplayActionSheet("Choose Action", "Cancel", null, "Take photo", "Choose photo");
+
+                switch (action)
+                {
+                    case "Take photo":
+                        await TakePhotoAsync();
+                        break;
+                    case "choose photo":
+                        await PickPhotoAsync();
+                        break;
+                }
+            }
+            private async Task TakePhotoAsync()
+            {
+                if (!MediaPicker.Default.IsCaptureSupported) return;
+
+                FileResult photo = await MediaPicker.Default.CapturePhotoAsync();
+
+                if (photo != null)
+                {
+                    // שמירת הקובץ
+                    string localFilePath = Path.Combine(FileSystem.CacheDirectory, photo.FileName);
+
+                    using Stream sourceStream = await photo.OpenReadAsync();
+                    using FileStream localFileStream = File.OpenWrite(localFilePath);
+
+                    await sourceStream.CopyToAsync(localFileStream);
+
+                    // עדכון התצוגה
+
+                    ImageS = localFilePath;
+                }
+            }
+            private async Task PickPhotoAsync()
+            {
+
+                FileResult photo = await MediaPicker.Default.PickPhotoAsync();
+                if (photo != null)
+                {
+
+                    ImageS = photo.FullPath;
+                }
+            }
+
+            private async void AddUser()
+            {
+                MessageVisible = true;
+                User user = new User
+                {
+                    Name = Name,
+                    Password = Password,
+                    ImageS = ImageS
+                };
+                await data.SaveAsync(General.Collections, user);
+                MessageError = "you are in";
+                MessageColor = Colors.Green;
+
             }
         }
 
-        public ICommand RegisterCommand
-        {
-            get;
-        }
-        public AddUserMvvm(IDataService data)
-        {
-            db=data ;
-            RegisterCommand = new Command(Register);
-        }
-        private void Register()
-        {
-            MessageVisible = true;
-            if (db.IsExist(Name))
-            {
-                MessageError = "There is already a user with this name";
-                MessageColor = Colors.Red;
-            }
-            else
-            {
-                db.Register(Name, Password);
-                if (db.IsRegister(Name, Password))
-                {
-                    MessageError = "Register succeded";
-                    MessageColor = Colors.Green;
-                }
-                else
-                {
-                    MessageError = "There is already a user with this name";
-                    MessageColor = Colors.Red;
-                }
-            }
-        }
+
     }
-}
-    
+

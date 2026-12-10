@@ -39,7 +39,7 @@ HorizontalOptions="Center" />
         </Border>
         <Button WidthRequest=" 100"
 HeightRequest=" 50"
-Command="{Binding RegisterCommand}"
+Command="{Binding AddUserCommand}"
 Text=" send"/>
 
         <Label

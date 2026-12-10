@@ -23,12 +23,33 @@
             <Label FontAttributes="Bold" FontSize="Subtitle" Text="menu"/>
         </StackLayout>
     </Shell.FlyoutFooter>
-    <FlyoutItem Title="More" Icon="splash.png">
+    <!--<ShellContent
+  Title="Home"
+  ContentTemplate="{DataTemplate views:LoginPage}"
+  Route="UserList" />-->
 
-    <ShellContent
-        Title="Home"
-            ContentTemplate="{DataTemplate views:UserList}"
-            Route="MainPage" />
+    <!--<FlyoutItem Title="Register" Icon="appicon.png" >
+        <ShellContent
+      Title="Register"
+      ContentTemplate="{DataTemplate views:Adduser}"
+      Route="Adduser"
+      ></ShellContent>
+    </FlyoutItem>-->
+
+
+    <FlyoutItem Title="Login" Icon="splash.png">
+
+        <ShellContent
+     Title="Login"
+     ContentTemplate="{DataTemplate views:LoginPage}"
+     Route="LoginPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="Register" Icon="appicon.png" >
+        <ShellContent
+         Title="Register"
+         ContentTemplate="{DataTemplate views:Adduser}"
+         Route="Adduser"
+         ></ShellContent>
     </FlyoutItem>
 
 
